@@ -15,8 +15,11 @@ while True:
     if user_input=="exit":
         break
     try:
-        response=chat.send_message(user_input)
-        print("bot: ",response.text)
+        response=chat.send_message_stream(user_input)
+        
+        for chunk in response:
+            print("bot: ",chunk.text,end="",flush="True")
+        print()  #print "You" in the next line.
     except Exception as e:
-        print("Sorry, something went wron. Please try again.")
+        print("Sorry, something went wrong. Please try again.")
     # print("history",chat.get_history())
