@@ -25,7 +25,14 @@ chat=client.chats.create(
         "system_instruction": "You are a helpful Python tutor. Explain things in simple language."
     }
 )
-while True:
+
+def send_message(user_input):
+    response=chat.send_message(user_input)
+    return response.text
+
+if __name__ == "__main__":
+
+ while True:
     user_input=input("You: ")
     if user_input=="exit":
         break
