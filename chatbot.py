@@ -28,6 +28,19 @@ chat=client.chats.create(
 
 def send_message(user_input):
     response=chat.send_message(user_input)
+    
+    history.append({
+                "role": "user",
+                "text": user_input
+        })
+    
+    history.append({
+                "role": "model",
+                "text": response.text
+    })
+    
+    with open("chat_history.json", "w") as file:
+        json.dump(history, file, indent=2)
     return response.text
 
 if __name__ == "__main__":
