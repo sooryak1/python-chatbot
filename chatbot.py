@@ -43,35 +43,10 @@ def send_message(user_input):
         json.dump(history, file, indent=2)
     return response.text
 
-if __name__ == "__main__":
 
- while True:
-    user_input=input("You: ")
-    if user_input=="exit":
-        break
-    try:
-        print("Bot: ")
-        bot_response=""
-        response=chat.send_message_stream(user_input)
         
-        for chunk in response:
-            print(chunk.text,end="",flush="True")
-            bot_response+=chunk.text
-        print()  #print "You" in the next line.
-        with open("chat_history.json", "w") as file:
-            json.dump(history, file, indent=2)
-    except Exception as e:
-        print("Sorry, something went wrong. Please try again.")
-        print("Error:", e)
-        
-    history.append({
-            "role": "user",
-            "text": user_input
-    })
+   #for chunk in response:    print(chunk.text,end="",flush="True")  bot_response+=chunk.text  print()  #print "You" in the next line.
+   
+   # except Exception as e: print("Sorry, something went wrong. Please try again.") print("Error:", e)
 
-    history.append({
-            "role": "model",
-            "text": bot_response
-    })
-
-    # print("history",chat.get_history())
+   # print("history",chat.get_history())
