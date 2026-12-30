@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 export default function App() {
   const [message, setMessage] = useState("")
   const [messages, setMessages] = useState("")
+  const [model, setModel] = useState("Gemini")
   async function callApi() {
     setMessages((prev) => [
       ...prev,
@@ -19,7 +20,8 @@ export default function App() {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          user_message: message
+          user_message: message,
+          model: model
         })
       })
     const data = await response.json()
@@ -63,7 +65,14 @@ export default function App() {
           onChange={(e) => setMessage(e.target.value)}
           className="flex-1 outline-none text-gray-700"
         />
-
+        <select
+          value={model}
+          onChange={(e) => setModel(e.target.value)}
+          className="text-sm bg-transparent outline-none text-gray-600 cursor-pointer"
+        >
+          <option value="gemini">Gemini</option>
+          <option value="qwen">Qwen</option>
+        </select>
         <button
           onClick={callApi}
           className="ml-3 bg-black text-white rounded-xl px-4 py-2 hover:bg-gray-800"
